@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joaquim Matusse — Designer Gráfico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0C2340;
+      --navy-mid: #143255;
+      --blue: #185FA5;
+      --blue-light: #378ADD;
+      --teal: #5DCAA5;
+      --teal-dark: #085041;
+      --cream: #F5F3EE;
+      --cream-dark: #EAE7E0;
+      --text: #1A1A18;
+      --text-mid: #4A4A47;
+      --text-light: #888780;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(12,35,64,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93,202,165,0.15);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 15px;
+      color: #E6F1FB; letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 12px; font-weight: 500; color: #85B7EB;
+      text-decoration: none; letter-spacing: 0.06em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(var(--teal) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--teal) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-accent {
+      position: absolute; top: 0; right: 0;
+      width: 40vw; height: 100%;
+      background: linear-gradient(135deg, rgba(24,95,165,0.15) 0%, transparent 60%);
+    }
+    .hero-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 32px; height: 2px; background: var(--teal);
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 800; line-height: 0.95;
+      color: #E6F1FB; letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-name .line2 { color: var(--teal); }
+    .hero-desc {
+      font-size: 16px; color: #85B7EB;
+      max-width: 520px; line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-desc strong { color: #E6F1FB; font-weight: 500; }
+    .hero-cta {
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal); color: var(--navy);
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 0.04em;
+      padding: 14px 28px; border-radius: 4px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #7DD9B8; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(93,202,165,0.4); color: var(--teal);
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: 13px; letter-spacing: 0.04em;
+      padding: 14px 28px; border-radius: 4px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--teal); background: rgba(93,202,165,0.08); }
+    .hero-stats {
+      position: absolute; right: 48px; bottom: 80px;
+      display: flex; flex-direction: column; gap: 24px; align-items: flex-end;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800;
+      color: var(--teal); line-height: 1;
+    }
+    .stat-label { font-size: 11px; color: #85B7EB; letter-spacing: 0.06em; margin-top: 2px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 48px; }
+    .section-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .section-tag::before {
+      content: ''; display: block; width: 24px; height: 2px; background: var(--teal);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif; font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+      margin-bottom: 48px; color: var(--text);
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--cream); }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+    .sobre-text p {
+      font-size: 16px; color: var(--text-mid); line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .sobre-text strong { color: var(--text); font-weight: 500; }
+    .sobre-sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .sidebar-card {
+      background: var(--navy); border-radius: 8px;
+      padding: 20px 22px; border: 1px solid rgba(93,202,165,0.15);
+    }
+    .sidebar-card-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+    }
+    .tool-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tool-pill {
+      font-size: 11px; padding: 4px 10px; border-radius: 20px;
+      background: rgba(93,202,165,0.12); color: var(--teal);
+      border: 1px solid rgba(93,202,165,0.25);
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 8px; }
+    .contact-item { font-size: 12px; color: #85B7EB; display: flex; gap: 8px; }
+    .contact-item span { color: var(--teal); font-size: 11px; width: 60px; flex-shrink: 0; }
+
+    /* ── TRAJECTÓRIA ── */
+    #trajectoria { background: var(--navy); }
+    #trajectoria .section-title { color: #E6F1FB; }
+    .timeline { display: flex; flex-direction: column; gap: 0; max-width: 820px; }
+    .tl-item {
+      display: grid; grid-template-columns: 140px 1px 1fr;
+      gap: 0 32px; padding-bottom: 48px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-year {
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--teal); text-align: right; padding-top: 4px;
+    }
+    .tl-year .badge {
+      display: inline-block; font-size: 9px; padding: 2px 8px;
+      border-radius: 10px; background: rgba(93,202,165,0.15);
+      border: 1px solid rgba(93,202,165,0.3);
+      color: var(--teal); margin-top: 4px; letter-spacing: 0.06em;
+    }
+    .tl-line {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--teal); flex-shrink: 0; margin-top: 5px;
+      box-shadow: 0 0 0 4px rgba(93,202,165,0.15);
+    }
+    .tl-connector {
+      flex: 1; width: 1px; background: rgba(93,202,165,0.2); margin-top: 8px;
+    }
+    .tl-item:last-child .tl-connector { display: none; }
+    .tl-content { padding-top: 0; }
+    .tl-role {
+      font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+      color: #E6F1FB; margin-bottom: 4px;
+    }
+    .tl-company { font-size: 13px; color: var(--teal); margin-bottom: 10px; }
+    .tl-desc { font-size: 14px; color: #85B7EB; line-height: 1.7; margin-bottom: 10px; }
+    .tl-clients {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .client-tag {
+      font-size: 11px; padding: 3px 9px; border-radius: 4px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: #85B7EB;
+    }
+
+    /* ── PROJECTOS ── */
+    #projectos { background: var(--cream); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--cream-dark);
+      background: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(12,35,64,0.12);
+    }
+    .project-card.featured {
+      grid-column: span 2;
+    }
+    .project-visual {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800;
+      position: relative; overflow: hidden;
+    }
+    .project-card.featured .project-visual { height: 280px; }
+    .project-visual .visual-bg {
+      position: absolute; inset: 0;
+    }
+    .project-visual .visual-label {
+      position: relative; z-index: 1; text-align: center;
+    }
+    .project-visual .visual-label .big { display: block; line-height: 1; }
+    .project-visual .visual-label .small {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; opacity: 0.7; margin-top: 8px;
+    }
+    .project-body { padding: 20px 22px 22px; }
+    .project-number {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 6px;
+    }
+    .project-name {
+      font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700;
+      color: var(--text); margin-bottom: 6px; line-height: 1.2;
+    }
+    .project-client { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+    .project-desc { font-size: 13px; color: var(--text-mid); line-height: 1.65; margin-bottom: 14px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .project-tag {
+      font-size: 10px; padding: 3px 8px; border-radius: 4px;
+      background: var(--cream); border: 1px solid var(--cream-dark);
+      color: var(--text-mid);
+    }
+
+    /* ── CLIENTES ── */
+    #clientes { background: var(--navy); }
+    #clientes .section-title { color: #E6F1FB; }
+    .clients-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .client-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; padding: 18px 20px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .client-card:hover {
+      border-color: rgba(93,202,165,0.4); background: rgba(93,202,165,0.05);
+    }
+    .client-card-name {
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      color: #E6F1FB; margin-bottom: 4px;
+    }
+    .client-card-sector { font-size: 11px; color: #85B7EB; }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: var(--cream);
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 96px 48px 80px;
+    }
+    #contacto .section-tag { justify-content: center; }
+    #contacto .section-tag::before { display: none; }
+    #contacto .section-title { text-align: center; max-width: 600px; }
+    .contact-grid {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      margin-top: 40px;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 6px;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+      text-decoration: none; transition: all 0.2s; letter-spacing: 0.03em;
+    }
+    .contact-btn.dark {
+      background: var(--navy); color: #E6F1FB; border: 1px solid transparent;
+    }
+    .contact-btn.dark:hover { background: var(--navy-mid); }
+    .contact-btn.outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--cream-dark);
+    }
+    .contact-btn.outline:hover { border-color: var(--text-mid); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); padding: 28px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(93,202,165,0.1);
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+      color: #85B7EB; letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-copy { font-size: 11px; color: #4A6580; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag  { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+    .hero-name { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+    .hero-desc { animation: fadeUp 0.6s ease both; animation-delay: 0.35s; }
+    .hero-cta  { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
+    .hero-stats { animation: fadeUp 0.6s ease both; animation-delay: 0.6s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .hero { padding: 0 20px 60px; }
+      .hero-stats { position: static; flex-direction: row; margin-top: 40px; }
+      .sobre-grid { grid-template-columns: 1fr; gap: 32px; }
+      .tl-item { grid-template-columns: 90px 1px 1fr; gap: 0 16px; }
+      .project-card.featured { grid-column: span 1; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">JM<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#trajectoria">Trajectória</a></li>
+      <li><a href="#projectos">Projectos</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-tag">Designer Gráfico · Maputo, Moçambique</div>
+    <h1 class="hero-name">
+      Joaquim<br>
+      <span class="line2">Matusse.</span>
+    </h1>
+    <p class="hero-desc">
+      Design que <strong>resolve problemas reais de comunicação.</strong>
+      Do conceito estratégico ao produto físico final — identidade visual,
+      produção gráfica e comunicação para marcas, movimentos e instituições em Moçambique.
+    </p>
+    <div class="hero-cta">
+      <a href="#projectos" class="btn-primary">Ver projectos</a>
+      <a href="#contacto" class="btn-secondary">Entrar em contacto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Clientes e projectos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Ferramentas Adobe</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="section-tag">Sobre mim</div>
+    <div class="sobre-grid">
+      <div class="sobre-text">
+        <div class="section-title">Design é<br>comunicação<br>estratégica.</div>
+        <p>
+          Trabalho com comunicação visual há três anos — tempo suficiente para perceber
+          que um bom design não começa no software, começa numa pergunta:
+          <strong>o que é que esta mensagem precisa de fazer?</strong>
+        </p>
+        <p>
+          A minha formação técnica em <strong>informática e webdesign</strong>
+          deu-me perspectiva sistémica: quando crio uma identidade visual,
+          não estou apenas a escolher cores — estou a construir um sistema
+          que tem de funcionar num crachá, num roll-up, num post e numa brochura,
+          ao mesmo tempo, com coerência.
+        </p>
+        <p>
+          Tive a oportunidade de criar de raiz a identidade visual do
+          <strong>Movimento SOCIAS</strong> — da nota de conceito aos materiais
+          impressos para duas edições — e hoje produzo para empresas como
+          os <strong>Aeroportos de Moçambique</strong> e a <strong>MOGAS</strong>
+          na Traços a Lápis. Sectores diferentes, mesmo comprometimento com a qualidade.
+        </p>
+      </div>
+      <div class="sobre-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">Ferramentas</div>
+          <div class="tool-list">
+            <span class="tool-pill">Adobe Photoshop</span>
+            <span class="tool-pill">Adobe InDesign</span>
+            <span class="tool-pill">Figma</span>
+            <span class="tool-pill">CorelDraw</span>
+            <span class="tool-pill">CapCut</span>
+            <span class="tool-pill">Canva</span>
+            <span class="tool-pill">IA Generativa</span>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">Áreas de actuação</div>
+          <div class="tool-list">
+            <span class="tool-pill">Identidade visual</span>
+            <span class="tool-pill">Branding</span>
+            <span class="tool-pill">Design editorial</span>
+            <span class="tool-pill">Produção gráfica</span>
+            <span class="tool-pill">Sinalética</span>
+            <span class="tool-pill">Logos 3D</span>
+            <span class="tool-pill">Social media</span>
+            <span class="tool-pill">Gestão editorial</span>
+            <span class="tool-pill">Webdesign</span>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">Contactos</div>
+          <div class="contact-list">
+            <div class="contact-item"><span>Email</span> joaquimmatusseoficial@gmail.com</div>
+            <div class="contact-item"><span>Telefone</span> 86 480 3564 / 83 357 6582</div>
+            <div class="contact-item"><span>Localização</span> Polana Caniço A, Maputo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJECTÓRIA -->
+  <section id="trajectoria">
+    <div class="section-tag">Trajectória</div>
+    <div class="section-title" style="color:#E6F1FB">Três anos.<br>Quatro etapas.</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-year">
+          2026<br>
+          <span class="badge">Actual</span>
+        </div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Designer Gráfico</div>
+          <div class="tl-company">Traços a Lápis</div>
+          <div class="tl-desc">Produção end-to-end para empresas de referência nacional — do layout ao produto físico final. Logos 3D, sunglass para vidros e portas, sinalética, indicadores, folhetos e brochuras.</div>
+          <div class="tl-clients">
+            <span class="client-tag">Aeroportos de Moçambique</span>
+            <span class="client-tag">MOGAS</span>
+            <span class="client-tag">Oceana Distribution</span>
+            <span class="client-tag">Instituto de Cereais</span>
+            <span class="client-tag">Instituto de Amêndoas</span>
+            <span class="client-tag">LILAC</span>
+            <span class="client-tag">SB Furniture</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Designer Gráfico</div>
+          <div class="tl-company">Goldprint</div>
+          <div class="tl-desc">Produção gráfica em ambiente profissional de ritmo intenso, com múltiplos clientes em simultâneo. Em paralelo, realização da 2ª edição do Projecto SOCIAS e branding para a FACIM 2025.</div>
+          <div class="tl-clients">
+            <span class="client-tag">SOCIAS 2ª edição</span>
+            <span class="client-tag">FACIM 2025</span>
+            <span class="client-tag">Marlene Preta Negra</span>
+            <span class="client-tag">Angelo HZS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">Ano 2</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Designer Freelancer</div>
+          <div class="tl-company">Independente · 4 clientes simultâneos</div>
+          <div class="tl-desc">Gestão editorial e produção visual para quatro clientes em simultâneo. Concepção e realização da 1ª edição do Projecto SOCIAS. Cobertura de design para o chá de imersão da cantora Marlen.</div>
+          <div class="tl-clients">
+            <span class="client-tag">SOCIAS 1ª edição</span>
+            <span class="client-tag">Nina Yengo · Plan Int.</span>
+            <span class="client-tag">Vichi</span>
+            <span class="client-tag">Lastline</span>
+            <span class="client-tag">Marlen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">Ano 1</div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Designer Gráfico</div>
+          <div class="tl-company">SENSAP · Serviço Nacional de Salvação Pública</div>
+          <div class="tl-desc">Produção da revista institucional anual do SENSAP — primeiro trabalho editorial de escala real com responsabilidade de comunicação pública nacional.</div>
+          <div class="tl-clients">
+            <span class="client-tag">Revista institucional</span>
+            <span class="client-tag">Design editorial</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTOS -->
+  <section id="projectos">
+    <div class="section-tag">Projectos</div>
+    <div class="section-title">Casos de estudo<br>seleccionados.</div>
+    <div class="projects-grid">
+
+      <div class="project-card featured">
+        <div class="project-visual" style="background:#0C2340;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#143255 0%,#0C2340 60%,#085041 100%);opacity:0.9"></div>
+          <div style="position:absolute;inset:0;opacity:0.05;background-image:linear-gradient(#5DCAA5 1px,transparent 1px),linear-gradient(90deg,#5DCAA5 1px,transparent 1px);background-size:40px 40px;"></div>
+          <div class="visual-label" style="color:#E6F1FB">
+            <span class="big" style="font-size:64px;color:#5DCAA5">SOCIAS</span>
+            <span class="small" style="color:#85B7EB">Movimento · Identidade · Eventos</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Caso de estudo 01 · Principal</div>
+          <div class="project-name">Projecto SOCIAS — Movimento de Mulheres</div>
+          <div class="project-client">Com Esperança Matsimbe · AMODEFA · 1ª e 2ª edições · 2025–2026</div>
+          <div class="project-desc">Da nota de conceito à identidade visual de raiz, pedidos de patrocínio, painéis, banners, roll-ups, crachás, certificados, merchandise e camisetes. Um sistema de comunicação completo para o primeiro movimento feminino organizado desta escala em Moçambique.</div>
+          <div class="project-tags">
+            <span class="project-tag">Nota de conceito</span>
+            <span class="project-tag">Identidade visual</span>
+            <span class="project-tag">Branding</span>
+            <span class="project-tag">Impressão</span>
+            <span class="project-tag">Eventos</span>
+            <span class="project-tag">Merchandise</span>
+            <span class="project-tag">Impacto social</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="background:#1A0A05;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#3A1A0A,#1A0A05);"></div>
+          <div class="visual-label" style="color:#F5C4A0">
+            <span class="big" style="font-size:42px">Nina<br>Yengo</span>
+            <span class="small" style="color:#D8956A">Plan International</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Caso de estudo 02</div>
+          <div class="project-name">Nina Yengo · Gestão Editorial</div>
+          <div class="project-client">Plan International · Comunicação e lançamento de livro</div>
+          <div class="project-desc">Gestão completa de redes sociais — planos, cronogramas, posts, carrosseis, vídeos. Produção impressa: roll-ups, cartões de visita e livros de recibo para lançamento de livro.</div>
+          <div class="project-tags">
+            <span class="project-tag">Gestão editorial</span>
+            <span class="project-tag">Social media</span>
+            <span class="project-tag">Impressão</span>
+            <span class="project-tag">Lançamento de livro</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="background:#0A1A2E;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#0A1A2E,#0C2A44);"></div>
+          <div class="visual-label" style="color:#B5D4F4">
+            <span class="big" style="font-size:56px">Vichi</span>
+            <span class="small" style="color:#85B7EB">Identidade corporativa</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Caso de estudo 03</div>
+          <div class="project-name">Vichi — Identidade Corporativa</div>
+          <div class="project-client">Empresa · Branding + Social media</div>
+          <div class="project-desc">Brochura trifold de apresentação, cartões de visita, design e publicação de conteúdo para redes sociais. Linguagem visual corporativa consistente do digital ao impresso.</div>
+          <div class="project-tags">
+            <span class="project-tag">Brochura trifold</span>
+            <span class="project-tag">Cartões de visita</span>
+            <span class="project-tag">Social media</span>
+            <span class="project-tag">B2B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <div class="project-visual" style="background:#0A1F0F;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#0A1F0F,#0C2A18);"></div>
+          <div class="visual-label" style="color:#7DD9B8">
+            <span class="big" style="font-size:36px;letter-spacing:-0.02em">Traços<br>a Lápis</span>
+            <span class="small" style="color:#5DCAA5">Produção gráfica de grande escala</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Secção 04 · Produção especializada</div>
+          <div class="project-name">Traços a Lápis — Clientes Nacionais</div>
+          <div class="project-client">2026 · Posição actual · Dezenas de empresas de referência</div>
+          <div class="project-desc">Do layout ao produto físico final para empresas de relevância nacional. Logos 3D, sunglass para vidros e portas, sinalética, indicadores, folhetos e brochuras para os Aeroportos de Moçambique, MOGAS, Oceana Distribution, Instituto de Cereais, Instituto de Amêndoas, LILAC, SB Furniture e muitos outros.</div>
+          <div class="project-tags">
+            <span class="project-tag">Logos 3D</span>
+            <span class="project-tag">Sinalética</span>
+            <span class="project-tag">Sunglass</span>
+            <span class="project-tag">Aeroportos de Moçambique</span>
+            <span class="project-tag">MOGAS</span>
+            <span class="project-tag">End-to-end</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="background:#1A0A1A;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#2A0A2A,#1A0A1A);"></div>
+          <div class="visual-label" style="color:#E4A0F0">
+            <span class="big" style="font-size:40px">FACIM<br>2025</span>
+            <span class="small" style="color:#C070D8">Branding cultural</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Projecto cultural</div>
+          <div class="project-name">FACIM 2025 · Branding para Artistas</div>
+          <div class="project-client">Marlene Preta Negra · Angelo HZS · Feira Internacional de Maputo</div>
+          <div class="project-desc">Produção de materiais de branding para dois artistas na maior feira internacional do país. Design cultural com identidade forte e presença de palco.</div>
+          <div class="project-tags">
+            <span class="project-tag">Branding cultural</span>
+            <span class="project-tag">Evento internacional</span>
+            <span class="project-tag">Artistas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="background:#1A1200;">
+          <div class="visual-bg" style="background:linear-gradient(135deg,#2A1E00,#1A1200);"></div>
+          <div class="visual-label" style="color:#F0D080">
+            <span class="big" style="font-size:40px">Chá<br>Marlen</span>
+            <span class="small" style="color:#C8A840">Evento · Imersão</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-number">Projecto cultural</div>
+          <div class="project-name">Marlen · Chá de Imersão</div>
+          <div class="project-client">Cantora · Evento exclusivo</div>
+          <div class="project-desc">Cobertura de design completa para o chá de imersão da artista — concepção e impressão de materiais para um evento íntimo e de atmosfera cuidada.</div>
+          <div class="project-tags">
+            <span class="project-tag">Design de evento</span>
+            <span class="project-tag">Impressão</span>
+            <span class="project-tag">Sector musical</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section id="clientes">
+    <div class="section-tag">Clientes</div>
+    <div class="section-title" style="color:#E6F1FB">Empresas e projectos<br>com quem trabalhei.</div>
+    <div class="clients-grid">
+      <div class="client-card"><div class="client-card-name">Aeroportos de Moçambique</div><div class="client-card-sector">Aviação · Infraestrutura</div></div>
+      <div class="client-card"><div class="client-card-name">MOGAS</div><div class="client-card-sector">Energia · Combustíveis</div></div>
+      <div class="client-card"><div class="client-card-name">Oceana Distribution</div><div class="client-card-sector">Distribuição · Alimentar</div></div>
+      <div class="client-card"><div class="client-card-name">Instituto de Cereais</div><div class="client-card-sector">Sector público · Agricultura</div></div>
+      <div class="client-card"><div class="client-card-name">Instituto de Amêndoas</div><div class="client-card-sector">Sector público · Agricultura</div></div>
+      <div class="client-card"><div class="client-card-name">LILAC</div><div class="client-card-sector">Empresa privada</div></div>
+      <div class="client-card"><div class="client-card-name">SB Furniture</div><div class="client-card-sector">Mobiliário · Decoração</div></div>
+      <div class="client-card"><div class="client-card-name">Projecto SOCIAS</div><div class="client-card-sector">Movimento social · AMODEFA</div></div>
+      <div class="client-card"><div class="client-card-name">Nina Yengo</div><div class="client-card-sector">Plan International</div></div>
+      <div class="client-card"><div class="client-card-name">Vichi</div><div class="client-card-sector">Empresa privada</div></div>
+      <div class="client-card"><div class="client-card-name">SENSAP</div><div class="client-card-sector">Instituição pública nacional</div></div>
+      <div class="client-card"><div class="client-card-name">Lastline</div><div class="client-card-sector">Construção · Acabamentos</div></div>
+      <div class="client-card"><div class="client-card-name">Marlene Preta Negra</div><div class="client-card-sector">Artista · Música</div></div>
+      <div class="client-card"><div class="client-card-name">Angelo HZS</div><div class="client-card-sector">Artista · Música</div></div>
+      <div class="client-card"><div class="client-card-name">Marlen</div><div class="client-card-sector">Cantora · Eventos</div></div>
+      <div class="client-card"><div class="client-card-name">Goldprint</div><div class="client-card-sector">Gráfica profissional</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-tag">Contacto</div>
+    <div class="section-title">Vamos trabalhar<br>juntos.</div>
+    <p style="font-size:16px;color:var(--text-mid);max-width:480px;line-height:1.7;margin:0 auto;">
+      Se procuras um designer que pensa antes de desenhar e entrega do conceito ao produto final — estamos a falar a mesma língua.
+    </p>
+    <div class="contact-grid">
+      <a href="mailto:joaquimmatusseoficial@gmail.com" class="contact-btn dark">
+        ✉ joaquimmatusseoficial@gmail.com
+      </a>
+      <a href="tel:+25886480356" class="contact-btn outline">
+        📱 86 480 3564
+      </a>
+      <a href="tel:+25883357658" class="contact-btn outline">
+        📱 83 357 6582
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Joaquim Matusse<span>.</span></div>
+    <div class="footer-copy">Designer Gráfico · Maputo, Moçambique · 2026</div>
+  </footer>
+
+</body>
+</html>
